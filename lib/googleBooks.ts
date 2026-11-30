@@ -1,3 +1,4 @@
+import { upgradeGoogleCoverUrl } from "./coverImage";
 import type { BookRecord } from "./types";
 
 const GOOGLE_BOOKS_API = "https://www.googleapis.com/books/v1/volumes";
@@ -13,8 +14,12 @@ interface GoogleVolumeInfo {
   averageRating?: number;
   ratingsCount?: number;
   imageLinks?: {
-    thumbnail?: string;
     smallThumbnail?: string;
+    thumbnail?: string;
+    small?: string;
+    medium?: string;
+    large?: string;
+    extraLarge?: string;
   };
   industryIdentifiers?: Array<{ type?: string; identifier?: string }>;
 }
@@ -45,9 +50,15 @@ export function mapGoogleVolumeToBook(volume: GoogleVolume): BookRecord {
   const title = info.subtitle
     ? `${info.title ?? "Untitled"}: ${info.subtitle}`
     : (info.title ?? "Untitled");
-  const thumb =
-    info.imageLinks?.thumbnail?.replace("http://", "https://") ??
-    info.imageLinks?.smallThumbnail?.replace("http://", "https://");
+  const links = info.imageLinks;
+  const raw =
+    links?.extraLarge ??
+    links?.large ??
+    links?.medium ??
+    links?.thumbnail ??
+    links?.smallThumbnail ??
+    links?.small;
+  const thumb = raw ? upgradeGoogleCoverUrl(raw) : undefined;
 
   return {
     workKey: `google:${volume.id}`,

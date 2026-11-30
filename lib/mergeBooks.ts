@@ -1,3 +1,4 @@
+import { upgradeCoverUrl } from "./coverImage";
 import type { BookRecord } from "./types";
 
 function normalizeKey(title: string, author?: string): string {
@@ -33,10 +34,11 @@ export function mergeBookResults(lists: BookRecord[][]): BookRecord[] {
       const preferred = rankB < rankA ? book : existing;
       const other = preferred === book ? existing : book;
 
+      const mergedCoverUrl = preferred.coverUrl ?? other.coverUrl;
       byKey.set(key, {
         ...preferred,
         description: preferred.description ?? other.description,
-        coverUrl: preferred.coverUrl ?? other.coverUrl,
+        coverUrl: mergedCoverUrl ? upgradeCoverUrl(mergedCoverUrl) : undefined,
         coverId: preferred.coverId ?? other.coverId,
         ratingsAverage: preferred.ratingsAverage ?? other.ratingsAverage,
         pageCount: preferred.pageCount ?? other.pageCount,
