@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PageTurner</string>
+    <string name="title_activity_main">PageTurner</string>
+    <string name="package_name">app.pageturner.discover</string>
+    <string name="custom_url_scheme">app.pageturner.discover</string>
+</resources>

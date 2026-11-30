@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-page: var(--app-page);
+  --color-app-surface: var(--app-surface);
+  --color-app-muted-surface: var(--app-muted-surface);
+  --color-app-border: var(--app-border);
+  --color-app-text: var(--app-text);
+  --color-app-muted: var(--app-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-hover: var(--app-accent-hover);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --app-page: #f3f4f6;
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-muted-surface: #e8eaef;
+  --app-border: rgba(48, 58, 77, 0.12);
+  --app-text: #1f2937;
+  --app-muted: #6b7280;
+  --app-accent: #303a4d;
+  --app-accent-hover: #252d3a;
+}
+
+.dark {
+  --app-page: #12151a;
+  --app-bg: #1a1f27;
+  --app-surface: #222831;
+  --app-muted-surface: #2d3544;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: #f3f4f6;
+  --app-muted: #9ca3af;
+  --app-accent: #e5e7eb;
+  --app-accent-hover: #ffffff;
+}
+
+body {
+  background: var(--app-page);
+  color: var(--app-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 1024px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply flex min-h-screen flex-col;
+    @apply lg:h-dvh lg:max-h-dvh lg:min-h-0 lg:overflow-hidden;
+  }
+
+  .app-main {
+    @apply mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-4 py-3 sm:max-w-4xl sm:gap-4 sm:py-4;
+    @apply lg:max-w-7xl lg:min-h-0 lg:grid lg:grid-cols-[minmax(18rem,21rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:items-stretch lg:gap-4 lg:overflow-hidden lg:px-6 lg:py-3;
+  }
+
+  .app-sidebar {
+    @apply flex min-h-0 flex-col;
+    @apply lg:h-full lg:max-h-full lg:min-h-0 lg:overflow-hidden;
+  }
+
+  .app-sidebar-panel {
+    @apply flex w-full flex-col gap-2.5;
+    @apply lg:h-full lg:min-h-0 lg:overflow-hidden lg:rounded-xl lg:border lg:border-app-border lg:bg-app-surface lg:p-3 lg:shadow-sm;
+  }
+
+  .app-sidebar .app-card {
+    @apply p-2.5 shadow-none lg:p-2.5;
+  }
+
+  @media (min-width: 1024px) {
+    .app-sidebar-panel > section > .app-card {
+      border-radius: 0;
+      border-width: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .app-sidebar-panel > section + section > .app-card {
+      border-top-width: 1px;
+      border-color: var(--app-border);
+      padding-top: 0.625rem;
+    }
+  }
+
+  .app-sidebar header {
+    @apply mb-2 border-b border-app-border pb-1.5;
+  }
+
+  .app-sidebar .app-hint {
+    @apply mt-0.5 text-[10px] leading-tight lg:hidden;
+  }
+
+  .app-sidebar .app-heading {
+    @apply text-[13px] leading-snug;
+  }
+
+  .app-results {
+    @apply scroll-mt-[3.25rem];
+    @apply lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:overflow-hidden lg:scroll-mt-0;
+  }
+
+  .app-results .app-card {
+    @apply lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:overflow-hidden;
+  }
+
+  .app-results-scroll {
+    @apply lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-y-contain;
+  }
+
+  .app-shell footer {
+    @apply lg:shrink-0;
+  }
+
+  .app-card {
+    @apply rounded-xl border border-app-border bg-app-surface p-3 shadow-sm sm:p-4;
+  }
+
+  .app-section-label {
+    @apply text-[11px] font-semibold uppercase tracking-wide text-app-muted;
+  }
+
+  .app-heading {
+    @apply text-sm font-semibold text-app-text sm:text-base;
+  }
+
+  .app-hint {
+    @apply mt-1 text-xs leading-snug text-app-muted sm:text-[13px];
+  }
+
+  .tpl-button {
+    @apply inline-flex items-center justify-center rounded-lg bg-[#303a4d] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#252d3a] disabled:opacity-50;
+  }
+
+  .dark .tpl-button {
+    @apply bg-[#e5e7eb] text-[#1f2937] hover:bg-white;
+  }
+
+  .tpl-button-outline {
+    @apply inline-flex items-center justify-center rounded-lg border border-app-border bg-app-surface px-3.5 py-2 text-sm font-semibold text-app-text transition hover:bg-app-muted-surface/50;
+  }
+
+  .dark .tpl-button-outline {
+    @apply border-app-border;
+  }
+
+  .scroll-tabs {
+    @apply overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+
+  .safe-pb {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}

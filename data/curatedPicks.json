@@ -1,0 +1,200 @@
+[
+  {
+    "id": "curated-pride-prejudice",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "classic",
+    "firstPublishYear": 1813,
+    "coverId": 8231852,
+    "workKey": "/works/OL66554W",
+    "whyReadersLoveIt": "Witty sparring and slow-burn romance make every reread feel like visiting sharp-minded friends.",
+    "pageCount": 432
+  },
+  {
+    "id": "curated-1984",
+    "title": "Nineteen Eighty-Four",
+    "author": "George Orwell",
+    "category": "classic",
+    "firstPublishYear": 1949,
+    "coverId": 8746782,
+    "workKey": "/works/OL1168113W",
+    "whyReadersLoveIt": "Its surveillance-state dread still lands—especially when you notice how ordinary people enable it.",
+    "pageCount": 328
+  },
+  {
+    "id": "curated-beloved",
+    "title": "Beloved",
+    "author": "Toni Morrison",
+    "category": "classic",
+    "firstPublishYear": 1987,
+    "coverId": 8234457,
+    "workKey": "/works/OL45804W",
+    "whyReadersLoveIt": "Haunting, lyrical, and unflinching—grief and memory woven into a story you feel in your chest.",
+    "pageCount": 324
+  },
+  {
+    "id": "curated-gatsby",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "category": "classic",
+    "firstPublishYear": 1925,
+    "coverId": 11159950,
+    "workKey": "/works/OL468431W",
+    "whyReadersLoveIt": "Glittering parties mask longing and moral rot—a short, gorgeous ode to the American dream.",
+    "pageCount": 180
+  },
+  {
+    "id": "curated-handmaids-tale",
+    "title": "The Handmaid's Tale",
+    "author": "Margaret Atwood",
+    "category": "classic",
+    "firstPublishYear": 1985,
+    "coverId": 8234436,
+    "workKey": "/works/OL82563W",
+    "whyReadersLoveIt": "Chillingly plausible dystopia told in a voice so intimate you can't look away.",
+    "pageCount": 311
+  },
+  {
+    "id": "curated-project-hail-mary",
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "category": "modern",
+    "firstPublishYear": 2021,
+    "coverId": 10613405,
+    "workKey": "/works/OL24443763W",
+    "whyReadersLoveIt": "Science puzzles, humor, and an unlikely friendship—pure propulsive joy even if you don't love sci-fi.",
+    "pageCount": 496
+  },
+  {
+    "id": "curated-klara-and-sun",
+    "title": "Klara and the Sun",
+    "author": "Kazuo Ishiguro",
+    "category": "modern",
+    "firstPublishYear": 2021,
+    "coverId": 10513089,
+    "workKey": "/works/OL23991328W",
+    "whyReadersLoveIt": "An artificial observer learns what love costs—quiet, devastating, and deeply human.",
+    "pageCount": 320
+  },
+  {
+    "id": "curated-seven-husbands",
+    "title": "The Seven Husbands of Evelyn Hugo",
+    "author": "Taylor Jenkins Reid",
+    "category": "modern",
+    "firstPublishYear": 2017,
+    "coverId": 8303497,
+    "workKey": "/works/OL17594514W",
+    "whyReadersLoveIt": "Hollywood glamour, secret identities, and a love story that sneaks up on you.",
+    "pageCount": 400
+  },
+  {
+    "id": "curated-midnight-library",
+    "title": "The Midnight Library",
+    "author": "Matt Haig",
+    "category": "modern",
+    "firstPublishYear": 2020,
+    "coverId": 8763490,
+    "workKey": "/works/OL24900923W",
+    "whyReadersLoveIt": "A comforting what-if about regret and second chances—like a warm blanket for anxious nights.",
+    "pageCount": 288
+  },
+  {
+    "id": "curated-song-of-achilles",
+    "title": "The Song of Achilles",
+    "author": "Madeline Miller",
+    "category": "modern",
+    "firstPublishYear": 2011,
+    "coverId": 11312997,
+    "workKey": "/works/OL16047792W",
+    "whyReadersLoveIt": "Myth retold as tender epic romance—makes ancient heroes feel achingly real.",
+    "pageCount": 416
+  },
+  {
+    "id": "curated-tress",
+    "title": "Tress of the Emerald Sea",
+    "author": "Brandon Sanderson",
+    "category": "modern",
+    "firstPublishYear": 2023,
+    "coverId": 12623156,
+    "workKey": "/works/OL36269258W",
+    "whyReadersLoveIt": "Whimsical fairytale voice plus real stakes—a reminder that kindness can be brave.",
+    "pageCount": 384
+  },
+  {
+    "id": "curated-piranesi",
+    "title": "Piranesi",
+    "author": "Susanna Clarke",
+    "category": "hiddenGem",
+    "firstPublishYear": 2020,
+    "coverId": 10512636,
+    "workKey": "/works/OL24575981W",
+    "whyReadersLoveIt": "A labyrinthine house, a gentle narrator, and a mystery that unfurls like tide pools.",
+    "pageCount": 272
+  },
+  {
+    "id": "curated-speechless",
+    "title": "Remarkably Bright Creatures",
+    "author": "Shelby Van Pelt",
+    "category": "hiddenGem",
+    "firstPublishYear": 2022,
+    "coverId": 12364359,
+    "workKey": "/works/OL33561151W",
+    "whyReadersLoveIt": "A giant Pacific octopus with opinions heals lonely humans—odd, cozy, and surprisingly deep.",
+    "pageCount": 368
+  },
+  {
+    "id": "curated-shoulders",
+    "title": "The Mountains Sing",
+    "author": "Nguyễn Phan Quế Mai",
+    "category": "hiddenGem",
+    "firstPublishYear": 2019,
+    "coverId": 8775179,
+    "workKey": "/works/OL27658558W",
+    "whyReadersLoveIt": "Generations of a Vietnamese family weather war and hope—lush, heartbreaking, and redemptive.",
+    "pageCount": 352
+  },
+  {
+    "id": "curated-eleanor-oliphant",
+    "title": "Eleanor Oliphant Is Completely Fine",
+    "author": "Gail Honeyman",
+    "category": "hiddenGem",
+    "firstPublishYear": 2017,
+    "coverId": 8304245,
+    "workKey": "/works/OL20075252W",
+    "whyReadersLoveIt": "Deadpan humor meets loneliness slowly melting—small kindnesses that hit like lightning.",
+    "pageCount": 336
+  },
+  {
+    "id": "curated-slapstick",
+    "title": "Tomorrow, and Tomorrow, and Tomorrow",
+    "author": "Gabrielle Zevin",
+    "category": "modern",
+    "firstPublishYear": 2022,
+    "coverId": 12854750,
+    "workKey": "/works/OL29387946W",
+    "whyReadersLoveIt": "Friendship, creativity, and grief through game design—a love letter to collaborators.",
+    "pageCount": 416
+  },
+  {
+    "id": "curated-circe",
+    "title": "Circe",
+    "author": "Madeline Miller",
+    "category": "hiddenGem",
+    "firstPublishYear": 2018,
+    "coverId": 10512430,
+    "workKey": "/works/OL20884481W",
+    "whyReadersLoveIt": "A witch's centuries-long coming-of-age—fierce, sensual, and myth made intimate.",
+    "pageCount": 393
+  },
+  {
+    "id": "curated-station-eleven",
+    "title": "Station Eleven",
+    "author": "Emily St. John Mandel",
+    "category": "hiddenGem",
+    "firstPublishYear": 2014,
+    "coverId": 6986941,
+    "workKey": "/works/OL17458825W",
+    "whyReadersLoveIt": "Post-collapse wanderings threaded with art and connection—not doom, but stubborn beauty.",
+    "pageCount": 333
+  }
+]
