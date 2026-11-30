@@ -125,6 +125,28 @@ body {
     @apply lg:shrink-0;
   }
 
+  @media (max-width: 1023px) {
+    .app-main--mobile-picks {
+      @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+    }
+
+    .app-mobile-controls {
+      @apply flex flex-col;
+    }
+
+    .app-results--mobile-pane {
+      @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+    }
+
+    .app-results--mobile-pane .app-card {
+      @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+    }
+
+    .app-results--mobile-pane .app-results-scroll {
+      @apply min-h-0 flex-1 overflow-y-auto overscroll-y-contain;
+    }
+  }
+
   .app-card {
     @apply rounded-xl border border-app-border bg-app-surface p-3 shadow-sm sm:p-4;
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BookRecord, DiscoveryLens, MoodId } from "@/lib/types";
 import type { CuratedPick } from "@/lib/types";
@@ -91,6 +92,8 @@ export function DiscoverView({ curatedPicks }: DiscoverViewProps) {
   const [searchWhyNotes, setSearchWhyNotes] = useState<Record<string, string>>(
     {}
   );
+  /** Mobile only: false = page 1 (controls), true = page 2 (picks). */
+  const [mobileShowPicks, setMobileShowPicks] = useState(false);
 
   const filterOpts = useMemo(
     () => ({ lens: apiLens(lens), quickReads, highlyRated }),
@@ -259,16 +262,32 @@ export function DiscoverView({ curatedPicks }: DiscoverViewProps) {
   };
 
   const scrollToId = (id: string) => {
-    if (
-      id === "results" &&
+    const isMobile =
       typeof window !== "undefined" &&
-      window.matchMedia("(min-width: 1024px)").matches
-    ) {
+      window.matchMedia("(max-width: 1023px)").matches;
+
+    if (id === "top") {
+      if (isMobile) setMobileShowPicks(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "results") {
+      if (isMobile) {
+        setMobileShowPicks(true);
+        requestAnimationFrame(() => {
+          document
+            .querySelector(".app-results-scroll")
+            ?.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        return;
+      }
       document
         .querySelector(".app-results-scroll")
         ?.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
+
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -352,9 +371,14 @@ export function DiscoverView({ curatedPicks }: DiscoverViewProps) {
         onOpenShelf={() => setShelfOpen(true)}
         onScrollTo={scrollToId}
       />
-      <main className="app-main">
-        <aside className="app-sidebar" aria-label="Discovery controls">
-          <div className="app-sidebar-panel">
+      <main
+        className={`app-main ${mobileShowPicks ? "app-main--mobile-picks" : ""}`}
+      >
+        <aside
+          className={`app-sidebar ${mobileShowPicks ? "max-lg:hidden" : ""}`}
+          aria-label="Discovery controls"
+        >
+          <div className="app-sidebar-panel app-mobile-controls">
             <SearchStrip
               searchValue={searchInput}
               onSearchChange={handleSearchChange}
@@ -382,12 +406,32 @@ export function DiscoverView({ curatedPicks }: DiscoverViewProps) {
               highlyRated={highlyRated}
               onHighlyRatedChange={setHighlyRated}
             />
+            <div className="safe-pb shrink-0 border-t border-app-border pt-3 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileShowPicks(true)}
+                className="tpl-button w-full text-sm"
+              >
+                View picks
+              </button>
+            </div>
           </div>
         </aside>
 
-        <section id="results" className="app-results">
+        <section
+          id="results"
+          className={`app-results ${mobileShowPicks ? "app-results--mobile-pane" : "max-lg:hidden"} lg:flex`}
+        >
           <div className="app-card">
             <header className="mb-3 shrink-0 border-b border-app-border pb-2.5">
+              <button
+                type="button"
+                onClick={() => setMobileShowPicks(false)}
+                className="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-app-accent lg:hidden"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden />
+                Back to filters
+              </button>
               <p className="app-section-label">Picks</p>
               <h3 className="app-heading mt-0.5">{sectionTitle}</h3>
             </header>
