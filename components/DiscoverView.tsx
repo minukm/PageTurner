@@ -379,34 +379,36 @@ export function DiscoverView({ curatedPicks }: DiscoverViewProps) {
           aria-label="Discovery controls"
         >
           <div className="app-sidebar-panel app-mobile-controls">
-            <SearchStrip
-              searchValue={searchInput}
-              onSearchChange={handleSearchChange}
-              onSearchSubmit={handleSearchSubmit}
-            />
-            <SurpriseSection
-              onSurprise={handleSurprise}
-              loading={surpriseLoading}
-              notice={
-                viewMode === "surprise" && surpriseNotice
-                  ? surpriseNotice
-                  : null
-              }
-            />
-            <MoodGrid
-              activeMoodIds={activeMoods}
-              onToggleMood={handleToggleMood}
-              onClearMoods={handleClearMoods}
-            />
-            <FiltersSection
-              lens={lens}
-              onLensChange={handleLensChange}
-              quickReads={quickReads}
-              onQuickReadsChange={setQuickReads}
-              highlyRated={highlyRated}
-              onHighlyRatedChange={setHighlyRated}
-            />
-            <div className="safe-pb shrink-0 border-t border-app-border pt-3 lg:hidden">
+            <div className="app-mobile-controls-scroll flex flex-col gap-2.5">
+              <SearchStrip
+                searchValue={searchInput}
+                onSearchChange={handleSearchChange}
+                onSearchSubmit={handleSearchSubmit}
+              />
+              <SurpriseSection
+                onSurprise={handleSurprise}
+                loading={surpriseLoading}
+                notice={
+                  viewMode === "surprise" && surpriseNotice
+                    ? surpriseNotice
+                    : null
+                }
+              />
+              <MoodGrid
+                activeMoodIds={activeMoods}
+                onToggleMood={handleToggleMood}
+                onClearMoods={handleClearMoods}
+              />
+              <FiltersSection
+                lens={lens}
+                onLensChange={handleLensChange}
+                quickReads={quickReads}
+                onQuickReadsChange={setQuickReads}
+                highlyRated={highlyRated}
+                onHighlyRatedChange={setHighlyRated}
+              />
+            </div>
+            <div className="app-mobile-picks-bar lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileShowPicks(true)}
@@ -473,7 +475,9 @@ export function DiscoverView({ curatedPicks }: DiscoverViewProps) {
           </div>
         </section>
       </main>
-      <TemplateFooter />
+      <TemplateFooter
+        className={mobileShowPicks ? "" : "max-lg:hidden"}
+      />
       <BookDetailModal
         book={detailBook}
         whyNote={

@@ -126,12 +126,37 @@ body {
   }
 
   @media (max-width: 1023px) {
+    .app-shell {
+      @apply min-h-dvh;
+    }
+
+    .app-main:not(.app-main--mobile-picks) {
+      @apply flex min-h-0 flex-1 flex-col overflow-hidden pb-0;
+    }
+
+    .app-main:not(.app-main--mobile-picks) .app-sidebar {
+      @apply min-h-0 flex-1 overflow-hidden;
+    }
+
     .app-main--mobile-picks {
       @apply flex min-h-0 flex-1 flex-col overflow-hidden;
     }
 
     .app-mobile-controls {
-      @apply flex flex-col;
+      @apply relative flex min-h-0 flex-1 flex-col overflow-hidden gap-0 p-0;
+    }
+
+    .app-main:not(.app-main--mobile-picks) .app-sidebar-panel.app-mobile-controls {
+      @apply min-h-0 flex-1 rounded-none border-0 bg-transparent p-0 shadow-none;
+    }
+
+    .app-mobile-controls-scroll {
+      @apply min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))];
+    }
+
+    .app-mobile-picks-bar {
+      @apply fixed inset-x-0 bottom-0 z-[110] mx-auto w-full max-w-3xl border-t border-app-border bg-app-surface/95 px-4 pt-3 backdrop-blur sm:max-w-4xl;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
 
     .app-results--mobile-pane {
